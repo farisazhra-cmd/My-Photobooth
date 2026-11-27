@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>My Photobooth</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>📸 My Photobooth</h1>
+  <p>Foto strip ala Gen Z, langsung dari browser.</p>
+</header>
+<main>
+  <section class="card">
+    <div class="stage">
+      <video id="video" playsinline muted autoplay></video>
+      <p id="ph" class="ph">Kamera belum aktif</p>
+      <div id="cd" class="cd" hidden></div>
+      <div id="flash" class="flash" hidden></div>
+    </div>
+    <div class="row">
+      <button id="bCam" class="btn pink">Aktifkan kamera</button>
+      <button id="bSwitch" class="btn" hidden>Ganti kamera</button>
+      <button id="bStrip" class="btn pink" disabled>Ambil strip</button>
+      <button id="bBurst" class="btn" disabled>Burst</button>
+      <label class="btn" for="fUp">Unggah foto</label>
+      <input id="fUp" type="file" accept="image/*" multiple hidden>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Pengaturan</h2>
+    <div class="grid">
+      <label>Jumlah foto
+        <select id="count"><option value="3">3 foto</option><option value="4">4 foto</option></select>
+      </label>
+      <label>Filter
+        <select id="filter"><option value="normal">Normal</option><option value="bw">Hitam putih</option><option value="vintage">Vintage</option><option value="grain">Film grain</option></select>
+      </label>
+      <label>Frame
+        <select id="frame"><option value="polos">Polos pink</option><option value="ultah">Ulang tahun</option><option value="nikah">Nikahan</option><option value="retro">Retro</option></select>
+      </label>
+      <label>Nama acara (maks 40)
+        <input id="title" type="text" maxlength="40" placeholder="Contoh: Wisuda Rina">
+      </label>
+      <label>Tanggal
+        <input id="date" type="text" maxlength="30">
+      </label>
+      <label>Logo (PNG/JPG/SVG, maks 2 MB)
+        <input id="logo" type="file" accept="image/png,image/jpeg,image/svg+xml">
+      </label>
+    </div>
+  </section>
+
+  <section id="picker" class="card" hidden>
+    <h2>Pilih foto burst</h2>
+    <p id="pickInfo" class="muted"></p>
+    <div id="pickGrid" class="thumbs"></div>
+    <div class="row"><button id="bUse" class="btn pink" disabled>Susun strip</button></div>
+  </section>
+
+  <section id="result" class="card" hidden>
+    <h2>Hasilmu ✨</h2>
+    <div class="stick" id="stickers"></div>
+    <div class="strip-wrap"><canvas id="strip"></canvas></div>
+    <progress id="prog" max="100" value="0" hidden></progress>
+    <div class="row">
+      <button id="bDl" class="btn pink">Unduh PNG</button>
+      <button id="bGif" class="btn">Unduh GIF</button>
+      <button id="bShare" class="btn">Bagikan</button>
+      <button id="bPrint" class="btn">Cetak</button>
+      <button id="bReset" class="btn ghost">Ulangi</button>
+    </div>
+  </section>
+</main>
+<footer class="foot">Foto diproses di perangkatmu dan tidak diunggah ke server.</footer>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="modal" class="modal" hidden>
+  <div class="box">
+    <p id="mText"></p>
+    <div class="row">
+      <button id="mNo" class="btn">Batal</button>
+      <button id="mYes" class="btn pink">Ya, ulangi</button>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
